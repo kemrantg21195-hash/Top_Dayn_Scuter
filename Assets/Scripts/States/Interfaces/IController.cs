@@ -1,4 +1,4 @@
-﻿namespace States.Interfaces
+namespace States.Interfaces
 {
     public interface IController
     {
