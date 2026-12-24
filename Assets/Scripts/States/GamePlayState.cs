@@ -13,7 +13,7 @@ namespace TopDownSample.States
 {
     public class GamePlayState : IGameState, IActivate, IUpdatable
     {
-        private readonly PlayerSpawnController m_playerSpawnController;
+        private readonly PlayerSampleController m_playerSampleController;
         private readonly PlayerMovementController m_playerMovementController;
         private readonly InputActionMap m_actionMap;
         private readonly FollowCamera m_followCamera;
@@ -21,22 +21,23 @@ namespace TopDownSample.States
         private readonly DashController m_playerDashController;
         private readonly StateMachine m_stateMachine;
         private readonly RequestPauseController m_requestPauseController;
+        private  PlayerView m_playerView;
 
 
         public GamePlayState(
             Transform spawnPoint,
-            PlayerMovementView playerMovement,
             InputActionMap actionMap, 
             PlayerConfig playerConfig,
             FollowCamera followCamera,
             DashView playerDashView,
-            StateMachine stateMachine)
+            StateMachine stateMachine,
+            PlayerView playerView)
         {
             m_actionMap = actionMap;
             m_followCamera = followCamera;
             m_stateMachine = stateMachine;
-            
 
+            m_playerView = Object.Instantiate(playerView,spawnPoint);
             DashModel dashModel = new DashModel(playerConfig);
             InputAction dashInput = actionMap.FindAction(InputActionName.Dash);
             InputAction goPause = actionMap.FindAction(InputActionName.Pause);
@@ -44,28 +45,28 @@ namespace TopDownSample.States
 
 
             m_playerMovementModel = new PlayerMovementModel(playerConfig);
-            m_playerSpawnController = new PlayerSpawnController(spawnPoint, playerMovement, m_playerMovementModel);
-            m_playerMovementController = new PlayerMovementController(m_playerMovementModel, m_actionMap);
+            m_playerSampleController = new PlayerSampleController(spawnPoint, m_playerView);
+            m_playerMovementController = new PlayerMovementController(m_playerMovementModel,m_playerView.playerMovementView, m_actionMap);
             m_requestPauseController = new RequestPauseController(goPause, GoPause);
         }
 
         public void Enter()
         {
-            m_playerSpawnController.Enter();
+            m_playerSampleController.Enter();
             m_playerMovementController.Enter();
             m_playerDashController.Enter();
             m_requestPauseController.Enter();
-
-            m_followCamera.SetTarget(m_playerMovementModel.PlayerMovementView.transform);
-            m_playerDashController.SetTarget(m_playerMovementModel.PlayerMovementView);
         }
 
         public void Exit()
         {
-            m_playerSpawnController.Exit();
+            m_playerSampleController.Exit();
             m_playerMovementController.Exit();
             m_playerDashController.Exit();
             m_requestPauseController.Exit();
+            
+            //Object.Destroy(m_playerView);
+            //m_playerView = null;
         }
         
         public void Activate()

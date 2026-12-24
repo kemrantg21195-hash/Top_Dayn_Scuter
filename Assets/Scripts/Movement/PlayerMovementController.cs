@@ -10,20 +10,21 @@ namespace TopDownSample.Movement
         private readonly PlayerMovementModel m_playerMovementModel;
         private readonly InputAction m_moveAction;
 
-        private PlayerMovementView m_playerMovementView;
+        private readonly PlayerMovementView m_playerMovementView;
 
         public PlayerMovementController(
             PlayerMovementModel playerMovementModel,
+            PlayerMovementView  playerMovementView,
             InputActionMap inputActionMap)
         {
             m_playerMovementModel = playerMovementModel;
-
+            m_playerMovementView  = playerMovementView;
+            
             m_moveAction = inputActionMap.FindAction(InputActionName.Move);
         }
 
         public void Enter()
         {
-            m_playerMovementView = m_playerMovementModel.GetPlayer();
         }
 
         public void Update()
