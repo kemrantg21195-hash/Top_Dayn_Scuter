@@ -1,7 +1,7 @@
+using TopDownSample.SO;
 using UnityEngine;
-using SO;
 
-namespace Movement
+namespace TopDownSample.Movement
 {
     public class PlayerMovementModel
     {

@@ -1,8 +1,9 @@
-using States.Interfaces;
+using TopDownSample.Input;
+using TopDownSample.States.Interfaces;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace Movement
+namespace TopDownSample.Movement
 {
     public class PlayerMovementController : IController
     {
@@ -17,7 +18,7 @@ namespace Movement
         {
             m_playerMovementModel = playerMovementModel;
 
-            m_moveAction = inputActionMap.FindAction("Move");
+            m_moveAction = inputActionMap.FindAction(InputActionName.Move);
         }
 
         public void Enter()

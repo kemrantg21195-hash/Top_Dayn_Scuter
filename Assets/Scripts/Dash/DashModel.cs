@@ -1,6 +1,6 @@
-using SO;
+using TopDownSample.SO;
 
-namespace Dash
+namespace TopDownSample.Dash
 {
     public class DashModel
     {

@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.AI;
 
-namespace Movement
+namespace TopDownSample.Movement
 {
     [RequireComponent(typeof(NavMeshAgent))]
     public class PlayerMovementView : MonoBehaviour

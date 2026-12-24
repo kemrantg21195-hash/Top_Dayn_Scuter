@@ -1,8 +1,9 @@
-using States.Interfaces;
+using TopDownSample.Movement;
+using TopDownSample.States.Interfaces;
 using UnityEngine;
 using UnityEngine.AI;
 
-namespace Movement
+namespace TopDownSample.Player
 {
     public class PlayerSpawnController : IController
     {

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Pause
+namespace TopDownSample.Pause
 {
     public class PauseView : MonoBehaviour
     {

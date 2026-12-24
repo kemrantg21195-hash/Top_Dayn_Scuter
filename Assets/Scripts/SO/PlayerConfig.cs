@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace SO
+namespace TopDownSample.SO
 {
     [CreateAssetMenu(fileName = "PlayerConfig", menuName = "SO/PlayerConfig")]
     public class PlayerConfig : ScriptableObject

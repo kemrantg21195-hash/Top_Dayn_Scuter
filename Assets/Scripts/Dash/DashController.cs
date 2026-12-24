@@ -1,8 +1,8 @@
-using States.Interfaces;
+using TopDownSample.Movement;
+using TopDownSample.States.Interfaces;
 using UnityEngine.InputSystem;
-using Movement;
 
-namespace Dash
+namespace TopDownSample.Dash
 {
     public class DashController : IController
     {

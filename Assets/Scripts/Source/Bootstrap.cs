@@ -1,13 +1,14 @@
-using SO;
-using Dash;
-using Pause;
-using States;
-using Camera;
-using Movement;
+using TopDownSample.Camera;
+using TopDownSample.Dash;
+using TopDownSample.Input;
+using TopDownSample.Movement;
+using TopDownSample.Pause;
+using TopDownSample.SO;
+using TopDownSample.States;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace Source
+namespace TopDownSample.Source
 {
     public class Bootstrap : MonoBehaviour
     {
@@ -25,36 +26,19 @@ namespace Source
         private void Awake()
         {
            m_stateMachine = new StateMachine();
-           InputActionMap playerActionMap = m_inputActionAsset.FindActionMap("Player");
-            InputActionMap uiActionMap = m_inputActionAsset.FindActionMap("UI");
+           InputActionMap playerActionMap = m_inputActionAsset.FindActionMap(InputActionName.PlayerActionMap);
+            InputActionMap uiActionMap = m_inputActionAsset.FindActionMap(InputActionName.UIActionMap);
 
            m_stateMachine.Register(new GamePlayState(m_playerSpawnPoint, m_playerMovement, playerActionMap, m_playerConfig,
-                m_followCamera, m_playerDashView));
+                m_followCamera, m_playerDashView, m_stateMachine));
             m_stateMachine.Register(new PauseState(m_pauseView, uiActionMap, m_stateMachine));
            m_stateMachine.ChangeState<GamePlayState>();
         }
-
-        private void Start()
-        {
-            Application.focusChanged += GoPause;
-        }
-
-        private void OnDestroy()
-        {
-            Application.focusChanged -= GoPause;
-        }
-
+        
         private void Update()
         {
             m_stateMachine.Update();
         }
-
-        private void GoPause(bool isFocused)
-        {
-            if(!isFocused)
-            {
-                m_stateMachine.PushState<PauseState>();
-            }
-        }
+        
     }
 }
