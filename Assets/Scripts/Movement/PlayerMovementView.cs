@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -7,6 +8,16 @@ namespace TopDownSample.Movement
     public class PlayerMovementView : MonoBehaviour
     {
         [SerializeField] private NavMeshAgent m_agent;
+
+        private void Awake()
+        {
+            m_agent.updateRotation = false;
+        }
+
+        public void LookAt(Vector3 direction)
+        {
+            m_agent.transform.rotation = Quaternion.LookRotation(direction);
+        }
 
         public void Move(Vector3 movement)
         {

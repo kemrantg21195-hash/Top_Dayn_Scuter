@@ -1,3 +1,4 @@
+using TopDownSample.Aim;
 using TopDownSample.Camera;
 using TopDownSample.Dash;
 using TopDownSample.Input;
@@ -5,6 +6,7 @@ using TopDownSample.Movement;
 using TopDownSample.Pause;
 using TopDownSample.Player;
 using TopDownSample.SO;
+using TopDownSample.Source;
 using TopDownSample.States.Interfaces;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -13,14 +15,11 @@ namespace TopDownSample.States
 {
     public class GamePlayState : IGameState, IActivate, IUpdatable
     {
-        private readonly PlayerSampleController m_playerSampleController;
-        private readonly PlayerMovementController m_playerMovementController;
+        
         private readonly InputActionMap m_actionMap;
-        private readonly FollowCamera m_followCamera;
-        private readonly PlayerMovementModel m_playerMovementModel;
-        private readonly DashController m_playerDashController;
         private readonly StateMachine m_stateMachine;
-        private readonly RequestPauseController m_requestPauseController;
+        private readonly ControllerGroup m_controllerGroup;
+        
         private  PlayerView m_playerView;
 
 
@@ -34,36 +33,37 @@ namespace TopDownSample.States
             PlayerView playerView)
         {
             m_actionMap = actionMap;
-            m_followCamera = followCamera;
             m_stateMachine = stateMachine;
+            m_controllerGroup = new ControllerGroup();
 
             m_playerView = Object.Instantiate(playerView,spawnPoint);
+            followCamera.SetTarget(m_playerView.transform);
             DashModel dashModel = new DashModel(playerConfig);
             InputAction dashInput = actionMap.FindAction(InputActionName.Dash);
             InputAction goPause = actionMap.FindAction(InputActionName.Pause);
-            m_playerDashController = new DashController(dashModel, playerDashView, dashInput);
+            InputAction aim = actionMap.FindAction(InputActionName.Aim);
 
 
-            m_playerMovementModel = new PlayerMovementModel(playerConfig);
-            m_playerSampleController = new PlayerSampleController(spawnPoint, m_playerView);
-            m_playerMovementController = new PlayerMovementController(m_playerMovementModel,m_playerView.playerMovementView, m_actionMap);
-            m_requestPauseController = new RequestPauseController(goPause, GoPause);
+            PlayerMovementView playerMovementView = m_playerView.playerMovementView;
+            
+            PlayerMovementModel playerMovementModel =  new PlayerMovementModel(playerConfig);
+            
+            m_controllerGroup.Add(new DashController(dashModel, playerDashView, dashInput, playerMovementView));
+            m_controllerGroup.Add(new PlayerSampleController(spawnPoint, m_playerView));
+            m_controllerGroup.Add(new PlayerMovementController(playerMovementModel,playerMovementView, m_actionMap));
+            m_controllerGroup.Add(new RequestPauseController(goPause, GoPause));
+            m_controllerGroup.Add(new PlayerAimController(playerMovementView, aim));
+            
         }
 
         public void Enter()
         {
-            m_playerSampleController.Enter();
-            m_playerMovementController.Enter();
-            m_playerDashController.Enter();
-            m_requestPauseController.Enter();
+            m_controllerGroup.Enter();
         }
 
         public void Exit()
         {
-            m_playerSampleController.Exit();
-            m_playerMovementController.Exit();
-            m_playerDashController.Exit();
-            m_requestPauseController.Exit();
+           m_controllerGroup.Exit();
             
             //Object.Destroy(m_playerView);
             //m_playerView = null;
@@ -84,7 +84,7 @@ namespace TopDownSample.States
 
         public void Update()
         {
-            m_playerMovementController.Update();
+            m_controllerGroup.Tick();
         }
         private void ApplicationOnfocusChanged(bool isFocused)
         {

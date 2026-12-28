@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 
 namespace TopDownSample.Movement
 {
-    public class PlayerMovementController : IController
+    public class PlayerMovementController : IController, ITickable
     {
         private readonly PlayerMovementModel m_playerMovementModel;
         private readonly InputAction m_moveAction;
@@ -27,7 +27,7 @@ namespace TopDownSample.Movement
         {
         }
 
-        public void Update()
+        private void PlayerMove()
         {
             Vector2 move = m_moveAction.ReadValue<Vector2>();
 
@@ -43,7 +43,13 @@ namespace TopDownSample.Movement
 
         public void Exit()
         {
+        }
 
+    
+        // ReSharper disable Unity.PerformanceAnalysis
+        public void Tick()
+        {
+            PlayerMove();
         }
     }
 }
