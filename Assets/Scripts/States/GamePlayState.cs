@@ -1,3 +1,4 @@
+using TopDownSample.Aim;
 using TopDownSample.Camera;
 using TopDownSample.Dash;
 using TopDownSample.Input;
@@ -40,16 +41,18 @@ namespace TopDownSample.States
             DashModel dashModel = new DashModel(playerConfig);
             InputAction dashInput = actionMap.FindAction(InputActionName.Dash);
             InputAction goPause = actionMap.FindAction(InputActionName.Pause);
+            InputAction aim = actionMap.FindAction(InputActionName.Aim);
 
 
-            PlayerMovementView platerViewPlayerMovementView = m_playerView.playerMovementView;
+            PlayerMovementView playerMovementView = m_playerView.playerMovementView;
             
             PlayerMovementModel playerMovementModel =  new PlayerMovementModel(playerConfig);
             
-            m_controllerGroup.Add(new DashController(dashModel, playerDashView, dashInput, platerViewPlayerMovementView));
+            m_controllerGroup.Add(new DashController(dashModel, playerDashView, dashInput, playerMovementView));
             m_controllerGroup.Add(new PlayerSampleController(spawnPoint, m_playerView));
-            m_controllerGroup.Add(new PlayerMovementController(playerMovementModel,platerViewPlayerMovementView, m_actionMap));
+            m_controllerGroup.Add(new PlayerMovementController(playerMovementModel,playerMovementView, m_actionMap));
             m_controllerGroup.Add(new RequestPauseController(goPause, GoPause));
+            m_controllerGroup.Add(new PlayerAimController(playerMovementView, aim));
             
         }
 

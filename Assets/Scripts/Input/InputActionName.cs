@@ -8,5 +8,6 @@
         public const string Dash = "Dash";
         public const string Back = "Back";
         public const string Pause = "Pause";
+        public const string Aim = "Aim";
     }
 }
