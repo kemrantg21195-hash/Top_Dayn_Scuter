@@ -1,5 +1,6 @@
 using TopDownSample.Movement;
 using TopDownSample.States.Interfaces;
+using UnityEngine;
 using UnityEngine.InputSystem;
 
 namespace TopDownSample.Dash
@@ -14,11 +15,13 @@ namespace TopDownSample.Dash
         public DashController(
             DashModel model, 
             DashView view, 
-            InputAction dashInput)
+            InputAction dashInput,
+            PlayerMovementView playerMovementView)
         {
             m_model = model;
             m_view = view;
             m_dashInput = dashInput;
+            m_playerMovementView = playerMovementView;
         }
 
         public void Enter()
@@ -33,15 +36,11 @@ namespace TopDownSample.Dash
             m_dashInput.performed -= OnDashPerformed;
         }
 
-        public void SetTarget(PlayerMovementView playerMovementView)
-        {
-            m_playerMovementView = playerMovementView;
-        }
-
         private void OnDashPerformed(InputAction.CallbackContext obj)
         {
-            var test = DashTargetHelper.FindEnd(m_playerMovementView.transform.position, m_playerMovementView.transform.forward, m_model.DashDistance);
-            m_playerMovementView.Wrap(test);
+            Vector3 fingEnd = DashTargetHelper.FindEnd(m_playerMovementView.transform.position, 
+                m_playerMovementView.transform.forward, m_model.DashDistance);
+            m_playerMovementView.Wrap(fingEnd);
         }
     }
 }
