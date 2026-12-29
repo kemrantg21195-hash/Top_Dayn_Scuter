@@ -17,6 +17,11 @@ namespace TopDownSample.Movement
 
         public void LookAt(Vector3 direction)
         {
+            if (direction == Vector3.zero)
+            {
+                return;
+            }
+
             transform.rotation = Quaternion.LookRotation(direction);
         }
 

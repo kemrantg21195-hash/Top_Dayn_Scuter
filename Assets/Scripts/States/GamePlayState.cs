@@ -4,6 +4,7 @@ using TopDownSample.Input;
 using TopDownSample.Movement;
 using TopDownSample.Pause;
 using TopDownSample.Player;
+using TopDownSample.Projectile;
 using TopDownSample.SO;
 using TopDownSample.Source;
 using TopDownSample.States.Interfaces;
@@ -33,7 +34,8 @@ namespace TopDownSample.States
             StateMachine stateMachine,
             PlayerView playerView,
             Camera camera,
-            WeaponConfig weaponConfig)
+            WeaponConfig weaponConfig,
+            ProjectileView projectileView)
         {
             m_actionMap = actionMap;
             m_stateMachine = stateMachine;
@@ -58,7 +60,7 @@ namespace TopDownSample.States
             m_controllerGroup.Add(new PlayerMovementController(playerMovementModel,playerMovementView, m_actionMap));
             m_controllerGroup.Add(new RequestPauseController(goPause, GoPause));
             m_controllerGroup.Add(new PlayerAimController(camera,playerMovementView, aim, playerAimModel));
-            m_controllerGroup.Add(new PlayerWeaponsController(fire, playerWeaponModel));
+            m_controllerGroup.Add(new PlayerWeaponsController(fire, playerWeaponModel, projectileView, m_playerView.Muzzle));
             
         }
 
@@ -78,14 +80,14 @@ namespace TopDownSample.States
         public void Activate()
         {
             m_actionMap.Enable();
-            Application.focusChanged += ApplicationOnfocusChanged;
+            //Application.focusChanged += ApplicationOnfocusChanged;
         }
 
 
         public void Deactivate()
         {
             m_actionMap.Disable();
-            Application.focusChanged -= ApplicationOnfocusChanged;
+            //Application.focusChanged -= ApplicationOnfocusChanged;
         }
 
         public void Update()

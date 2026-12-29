@@ -1,4 +1,5 @@
-﻿using TopDownSample.SO;
+﻿using TopDownSample.Projectile;
+using TopDownSample.SO;
 using UnityEngine;
 
 namespace TopDownSample.Weapons
@@ -17,8 +18,15 @@ namespace TopDownSample.Weapons
 
         public void Shoot()
         {
-            Debug.Log("Shoot");
             m_cooldown = m_weaponConfig.Cooldown;
+        }
+
+        public void InitProjectTile(ProjectileView projectileView)
+        {
+            projectileView.Init(
+                m_weaponConfig.AtackDistance,
+                m_weaponConfig.Speed, 
+                m_weaponConfig.Damage);
         }
 
         public void Update()

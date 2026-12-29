@@ -263,4 +263,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4ea5d5fe25d4422a976c59bcf8490284, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TopDownSample.Player.PlayerView
+  m_muzzle: {fileID: 2746042996685709830}
   m_playerMovementView: {fileID: 3602048579701886459}

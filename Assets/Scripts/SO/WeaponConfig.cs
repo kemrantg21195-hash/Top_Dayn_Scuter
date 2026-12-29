@@ -8,7 +8,7 @@ namespace TopDownSample.SO
     {
         public float AtackDistance => m_atackDsitance;
         public float Cooldown => m_cooldown;
-        public float Danage => m_damage;
+        public float Damage => m_damage;
         public float Speed => m_speed;
         
         
