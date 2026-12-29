@@ -16,6 +16,8 @@ namespace TopDownSample.Source
         public FollowCamera FollowCamera => m_followCamera;
         public PauseView PauseView => m_pauseView;
         public DashView PlayerDashView => m_playerDashView;
+
+        public WeaponConfig WeaponConfig => m_weaponConfig;
         
         [SerializeField] private Camera m_camera;
         [SerializeField] private Transform m_playerSpawnPoint;
@@ -24,5 +26,6 @@ namespace TopDownSample.Source
         [SerializeField] private FollowCamera m_followCamera;
         [SerializeField] private PauseView m_pauseView;
         [SerializeField] private DashView m_playerDashView;
+        [SerializeField] private WeaponConfig m_weaponConfig;
     }
 }

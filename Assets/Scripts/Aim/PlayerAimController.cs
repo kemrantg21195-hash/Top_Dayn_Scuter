@@ -43,7 +43,7 @@ namespace TopDownSample.Aim
         private void ApplicationOnperformed(InputAction.CallbackContext context)
         {
             Vector3 cursorPoint = GetCursotPoint(context.ReadValue<Vector2>());
-            m_playerAimModel.SetOffSet(cursorPoint);
+            m_playerAimModel.SetOffSet(cursorPoint - m_movementView.Position);
         }
 
         private Vector3 GetCursotPoint(Vector2 position)

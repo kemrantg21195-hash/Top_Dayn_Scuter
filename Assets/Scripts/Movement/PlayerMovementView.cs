@@ -7,6 +7,7 @@ namespace TopDownSample.Movement
     [RequireComponent(typeof(NavMeshAgent))]
     public class PlayerMovementView : MonoBehaviour
     {
+        public Vector3 Position => gameObject.transform.position;
         [SerializeField] private NavMeshAgent m_agent;
 
         private void Awake()

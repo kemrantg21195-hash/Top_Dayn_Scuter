@@ -10,12 +10,12 @@ namespace TopDownSample.Aim
         
         public void SetOffSet(Vector3 value)
         {
-            m_offset.y = 0f;
             if (value == Vector3.zero)
             {
                 return;
             }
             m_offset =  value;
+            m_offset.y = 0f;
         }
     }
 }

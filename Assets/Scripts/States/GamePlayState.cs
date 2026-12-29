@@ -8,6 +8,7 @@ using TopDownSample.SO;
 using TopDownSample.Source;
 using TopDownSample.States.Interfaces;
 using TopDownSample.TopDownCamera;
+using TopDownSample.Weapons;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -31,7 +32,8 @@ namespace TopDownSample.States
             DashView playerDashView,
             StateMachine stateMachine,
             PlayerView playerView,
-            Camera camera)
+            Camera camera,
+            WeaponConfig weaponConfig)
         {
             m_actionMap = actionMap;
             m_stateMachine = stateMachine;
@@ -43,17 +45,20 @@ namespace TopDownSample.States
             InputAction dashInput = actionMap.FindAction(InputActionName.Dash);
             InputAction goPause = actionMap.FindAction(InputActionName.Pause);
             InputAction aim = actionMap.FindAction(InputActionName.Aim);
+            InputAction fire = actionMap.FindAction(InputActionName.Fire);
 
 
             PlayerMovementView playerMovementView = m_playerView.playerMovementView;
             PlayerAimModel playerAimModel = new PlayerAimModel();
             PlayerMovementModel playerMovementModel =  new PlayerMovementModel(playerConfig);
+            PlayerWeaponModel playerWeaponModel = new PlayerWeaponModel( weaponConfig);
             
             m_controllerGroup.Add(new DashController(dashModel, playerDashView, dashInput, playerMovementView));
             m_controllerGroup.Add(new PlayerSampleController(spawnPoint, m_playerView));
             m_controllerGroup.Add(new PlayerMovementController(playerMovementModel,playerMovementView, m_actionMap));
             m_controllerGroup.Add(new RequestPauseController(goPause, GoPause));
             m_controllerGroup.Add(new PlayerAimController(camera,playerMovementView, aim, playerAimModel));
+            m_controllerGroup.Add(new PlayerWeaponsController(fire, playerWeaponModel));
             
         }
 
