@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using NUnit.Framework;
+using TopDownSample.Aim;
 using TopDownSample.Projectile;
 using TopDownSample.SO;
 using TopDownSample.States.Interfaces;
@@ -16,18 +17,21 @@ namespace TopDownSample.Weapons
         private readonly ProjectileView m_projectileView;
         private readonly Transform m_muzzleTransform;
         private readonly PlayerWeaponView m_playerWeaponView;
+        private readonly PlayerAimModel m_playerAimModel;
 
         private List<ProjectileView> m_projectiles;
         public PlayerWeaponsController(
             InputAction fireAction,
             PlayerWeaponModel playerWeaponModel,
             ProjectileView projectileView,
-            Transform muzzleTransform)
+            Transform muzzleTransform,
+            PlayerAimModel playerAimModel)
         {
             m_fireAction = fireAction;
             m_playerWeaponModel = playerWeaponModel;
             m_projectileView = projectileView;
             m_muzzleTransform = muzzleTransform;
+            m_playerAimModel = playerAimModel;
         }
 
         public void Enter()
@@ -61,7 +65,8 @@ namespace TopDownSample.Weapons
 
         private void CreateAndInitProjectile()
         {
-            var projectile = Object.Instantiate(m_projectileView, m_muzzleTransform.position, Quaternion.identity); 
+            var projectile = Object.Instantiate(m_projectileView, m_muzzleTransform.position, 
+                Quaternion.LookRotation(m_playerAimModel.Direction)); 
             m_playerWeaponModel.InitProjectTile(projectile);
             m_projectiles.Add(projectile);
         }

@@ -60,7 +60,9 @@ namespace TopDownSample.States
             m_controllerGroup.Add(new PlayerMovementController(playerMovementModel,playerMovementView, m_actionMap));
             m_controllerGroup.Add(new RequestPauseController(goPause, GoPause));
             m_controllerGroup.Add(new PlayerAimController(camera,playerMovementView, aim, playerAimModel));
-            m_controllerGroup.Add(new PlayerWeaponsController(fire, playerWeaponModel, projectileView, m_playerView.Muzzle));
+            m_controllerGroup.Add(new PlayerWeaponsController(fire, playerWeaponModel, projectileView,
+                m_playerView.Muzzle,
+                playerAimModel));
             
         }
 
