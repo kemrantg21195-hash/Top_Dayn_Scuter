@@ -16,7 +16,7 @@ namespace TopDownSample.Movement
 
         public void LookAt(Vector3 direction)
         {
-            m_agent.transform.rotation = Quaternion.LookRotation(direction);
+            transform.rotation = Quaternion.LookRotation(direction);
         }
 
         public void Move(Vector3 movement)

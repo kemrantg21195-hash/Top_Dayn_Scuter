@@ -20,7 +20,7 @@ namespace TopDownSample.Source
            InputActionMap uiActionMap = m_inputActionAsset.FindActionMap(InputActionName.UIActionMap);
 
            m_stateMachine.Register(new GamePlayState(m_carpet.PlayerSpawnPoint, playerActionMap, m_carpet.PlayerConfig,
-                m_carpet.FollowCamera, m_carpet.PlayerDashView, m_stateMachine,m_carpet.PlayerView));
+                m_carpet.FollowCamera, m_carpet.PlayerDashView, m_stateMachine,m_carpet.PlayerView, m_carpet.Camera));
            m_stateMachine.Register(new PauseState(
                m_carpet.PauseView, uiActionMap, m_stateMachine));
             

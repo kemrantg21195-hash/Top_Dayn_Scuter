@@ -1680,6 +1680,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1885473234}
   - component: {fileID: 1885473233}
+  - component: {fileID: 1885473235}
   m_Layer: 0
   m_Name: Boostrap
   m_TagString: Untagged
@@ -1700,12 +1701,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Golf.Source.Bootstrap
   m_inputActionAsset: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  m_playerSpawnPoint: {fileID: 654916834}
-  m_playerView: {fileID: 1157228142149023472, guid: 54a26ef2b92c4574593c376614f5e1c5, type: 3}
-  m_playerConfig: {fileID: 11400000, guid: 9d817ea0a33ec0441bd84bef1505392b, type: 2}
-  m_followCamera: {fileID: 1734409486}
-  m_pauseView: {fileID: 1249960801}
-  m_playerDashView: {fileID: 1523894424}
+  m_carpet: {fileID: 1885473235}
 --- !u!4 &1885473234
 Transform:
   m_ObjectHideFlags: 0
@@ -1721,6 +1717,24 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1885473235
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1885473232}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 502bab4c15074026b11fe216c5ff58fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TopDownSample.Source.Carpet
+  m_playerSpawnPoint: {fileID: 654916834}
+  m_playerView: {fileID: 1157228142149023472, guid: 54a26ef2b92c4574593c376614f5e1c5, type: 3}
+  m_playerConfig: {fileID: 11400000, guid: 9d817ea0a33ec0441bd84bef1505392b, type: 2}
+  m_followCamera: {fileID: 1734409486}
+  m_pauseView: {fileID: 1249960801}
+  m_playerDashView: {fileID: 1523894424}
 --- !u!1 &1899984687
 GameObject:
   m_ObjectHideFlags: 0

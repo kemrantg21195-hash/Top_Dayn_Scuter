@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace TopDownSample.Camera
+namespace TopDownSample.TopDownCamera
 {
     public class FollowCamera : MonoBehaviour
     {
