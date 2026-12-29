@@ -1,23 +1,14 @@
-using SO;
-using Dash;
-using Pause;
-using States;
-using Camera;
-using Movement;
+using TopDownSample.Input;
+using TopDownSample.States;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace Source
+namespace TopDownSample.Source
 {
     public class Bootstrap : MonoBehaviour
     {
         [SerializeField] private InputActionAsset m_inputActionAsset;
-        [SerializeField] private Transform m_playerSpawnPoint;
-        [SerializeField] private PlayerMovementView m_playerMovement;
-        [SerializeField] private PlayerConfig m_playerConfig;
-        [SerializeField] private FollowCamera m_followCamera;
-        [SerializeField] private PauseView m_pauseView;
-        [SerializeField] private DashView m_playerDashView;
+        [SerializeField] private Carpet m_carpet;
 
 
         private StateMachine m_stateMachine;
@@ -25,36 +16,29 @@ namespace Source
         private void Awake()
         {
            m_stateMachine = new StateMachine();
-           InputActionMap playerActionMap = m_inputActionAsset.FindActionMap("Player");
-            InputActionMap uiActionMap = m_inputActionAsset.FindActionMap("UI");
+           InputActionMap playerActionMap = m_inputActionAsset.FindActionMap(InputActionName.PlayerActionMap);
+           InputActionMap uiActionMap = m_inputActionAsset.FindActionMap(InputActionName.UIActionMap);
 
-           m_stateMachine.Register(new GamePlayState(m_playerSpawnPoint, m_playerMovement, playerActionMap, m_playerConfig,
-                m_followCamera, m_playerDashView));
-            m_stateMachine.Register(new PauseState(m_pauseView, uiActionMap, m_stateMachine));
+           m_stateMachine.Register(new GamePlayState(
+               m_carpet.PlayerSpawnPoint,
+               playerActionMap, m_carpet.PlayerConfig,
+               m_carpet.FollowCamera,
+               m_carpet.PlayerDashView, 
+               m_stateMachine,m_carpet.PlayerView,
+               m_carpet.Camera, 
+               m_carpet.WeaponConfig,
+               m_carpet.ProjectileView));
+           
+           m_stateMachine.Register(new PauseState(
+               m_carpet.PauseView, uiActionMap, m_stateMachine));
+            
            m_stateMachine.ChangeState<GamePlayState>();
         }
-
-        private void Start()
-        {
-            Application.focusChanged += GoPause;
-        }
-
-        private void OnDestroy()
-        {
-            Application.focusChanged -= GoPause;
-        }
-
+        
         private void Update()
         {
             m_stateMachine.Update();
         }
-
-        private void GoPause(bool isFocused)
-        {
-            if(!isFocused)
-            {
-                m_stateMachine.PushState<PauseState>();
-            }
-        }
+        
     }
 }

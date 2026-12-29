@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using States.Interfaces;
+using TopDownSample.States.Interfaces;
 
-namespace States
+namespace TopDownSample.States
 {
     public class StateMachine
     {        

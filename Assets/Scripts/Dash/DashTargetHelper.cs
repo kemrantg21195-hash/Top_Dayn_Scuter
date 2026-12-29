@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.AI;
 
-namespace Dash
+namespace TopDownSample.Dash
 {
     public static class DashTargetHelper
     {

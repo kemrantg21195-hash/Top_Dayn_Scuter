@@ -1,31 +1,33 @@
-using States.Interfaces;
+using TopDownSample.Input;
+using TopDownSample.States.Interfaces;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace Movement
+namespace TopDownSample.Movement
 {
-    public class PlayerMovementController : IController
+    public class PlayerMovementController : IController, ITickable
     {
         private readonly PlayerMovementModel m_playerMovementModel;
         private readonly InputAction m_moveAction;
 
-        private PlayerMovementView m_playerMovementView;
+        private readonly PlayerMovementView m_playerMovementView;
 
         public PlayerMovementController(
             PlayerMovementModel playerMovementModel,
+            PlayerMovementView  playerMovementView,
             InputActionMap inputActionMap)
         {
             m_playerMovementModel = playerMovementModel;
-
-            m_moveAction = inputActionMap.FindAction("Move");
+            m_playerMovementView  = playerMovementView;
+            
+            m_moveAction = inputActionMap.FindAction(InputActionName.Move);
         }
 
         public void Enter()
         {
-            m_playerMovementView = m_playerMovementModel.GetPlayer();
         }
 
-        public void Update()
+        private void PlayerMove()
         {
             Vector2 move = m_moveAction.ReadValue<Vector2>();
 
@@ -41,7 +43,13 @@ namespace Movement
 
         public void Exit()
         {
+        }
 
+    
+        // ReSharper disable Unity.PerformanceAnalysis
+        public void Tick()
+        {
+            PlayerMove();
         }
     }
 }

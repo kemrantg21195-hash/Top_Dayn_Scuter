@@ -1,4 +1,4 @@
-namespace States.Interfaces
+namespace TopDownSample.States.Interfaces
 {
     public interface IController
     {

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Dash
+namespace TopDownSample.Dash
 {
     public class DashView : MonoBehaviour
     {
