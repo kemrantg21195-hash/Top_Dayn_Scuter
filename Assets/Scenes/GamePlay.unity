@@ -1827,6 +1827,7 @@ MonoBehaviour:
   m_pauseView: {fileID: 1249960801}
   m_playerDashView: {fileID: 1523894424}
   m_weaponConfig: {fileID: 11400000, guid: ee2bed11b39a2bc47bdb4f41bc3d1de3, type: 2}
+  m_projectileView: {fileID: -2961972905401963029, guid: d973cedb252f5e443b0ba9a4d19f11b2, type: 3}
 --- !u!1 &1899984687
 GameObject:
   m_ObjectHideFlags: 0

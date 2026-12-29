@@ -35,8 +35,6 @@ namespace TopDownSample.Movement
             {
                 return;
             }
-
-            Debug.Log(move);
             Vector3 movement = m_playerMovementModel.GetOffset(new Vector3(move.x, 0, move.y));
             m_playerMovementView.Move(movement);
         }
