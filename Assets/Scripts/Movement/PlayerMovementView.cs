@@ -7,6 +7,7 @@ namespace TopDownSample.Movement
     [RequireComponent(typeof(NavMeshAgent))]
     public class PlayerMovementView : MonoBehaviour
     {
+        public Vector3 Position => gameObject.transform.position;
         [SerializeField] private NavMeshAgent m_agent;
 
         private void Awake()
@@ -16,7 +17,7 @@ namespace TopDownSample.Movement
 
         public void LookAt(Vector3 direction)
         {
-            m_agent.transform.rotation = Quaternion.LookRotation(direction);
+            transform.rotation = Quaternion.LookRotation(direction);
         }
 
         public void Move(Vector3 movement)
